@@ -34,7 +34,7 @@ project_images = [
     "healthcare.jpg",
     "arduino.jpg",
     "chatbot.jpg",
-    "udp.jpg",
+    "parchapay.jpg",
     "kalpana.jpg",
     "career.jpg",
     "node_simulator.jpg",
@@ -710,18 +710,19 @@ projects_data = [
         ]
     },
     {
-        "id": "udp",
-        "title": "Cloud File Transfer System using UDP",
-        "icon": "https://img.icons8.com/?size=100&id=NIaxM8D5w6rv&format=png&color=FFFFFF",
-        "url": "https://github.com/sUhAs1011/UE22CS252B_CLOUD_FILE_TRANSFER_SYSTEM_USING_UDP",
-        "desc": "Built a secure client-server socket programming architecture enabling directory actions, file upload/downloads, and remote command execution using UDP and SSL.",
-        "image_path": "projects/udp.jpg",
-        "tech": ["Python", "UDP", "Socket Programming", "SSL", "File Handling"],
+        "id": "parchapay",
+        "title": "ParchaPay AI",
+        "icon": "",
+        "mark": "rupee",
+        "url": "https://github.com/sUhAs1011/PAYTM_HACKATHON",
+        "desc": "A wholesale-bill audit demo for India's neighborhood merchants. Scan a supplier parcha, verify its arithmetic, compare eligible local prices, and hear a Paytm Soundbox-style audit.",
+        "image_path": "projects/parchapay.jpg",
+        "tech": ["Angular", "FastAPI", "Gemini", "Supabase", "Sarvam", "Docker", "WebSocket"],
         "features": [
-            "Developed a <strong>client-server architecture</strong> using Python <strong>socket programming</strong> for file upload, download, and listing operations.",
-            "Integrated <strong>SSL certificates</strong> for secure communication between client and server.",
-            "Implemented <strong>dynamic IP handling</strong> to support both localhost and distributed multi-system deployments.",
-            "Enabled execution of remote shell commands and ensured seamless file transfers across networked devices."
+            "Phone capture at <strong>/scan</strong> and a counter at <strong>/counter</strong> for line-item findings, Mandi-Pulse, a Soundbox twin, and a 7-day QR split-credit preview.",
+            "<strong>Gemini 3.6 Flash</strong> extracts the bill and Python <strong>Decimal</strong> checks the math, with supplier and pincode history read from <strong>Supabase</strong>. Mandi-Pulse needs at least five distinct stores for the same SKU and pincode in a 14-day window.",
+            "<strong>Mayura</strong> translates the deterministic alert and <strong>Bulbul v4 Flash</strong> speaks it when Sarvam is configured. Values are checked before speech, with a browser transcript fallback.",
+            "Previews supplier reconciliation and simulates the split-credit flow, including Tally and Marg export. No payment or live GSTN write is performed."
         ]
     },
     {
@@ -825,7 +826,10 @@ for proj in projects_data:
     projects_html += f'<label for="modal-project-{proj["id"]}" class="project-card">'
     projects_html += f'<div class="project-header">'
     projects_html += f'<div class="project-icon-wrapper">'
-    projects_html += f'<img src="{proj["icon"]}" class="project-icon" alt="icon" />'
+    if proj.get("mark") == "rupee":
+        projects_html += '<div class="parcha-mark" aria-hidden="true">₹</div>'
+    else:
+        projects_html += f'<img src="{proj["icon"]}" class="project-icon" alt="icon" />'
     projects_html += f'</div>'
     projects_html += f'<div class="project-title-text">{proj["title"]}</div>'
     projects_html += f'</div>'
@@ -873,7 +877,10 @@ for proj in projects_data:
     # Right column: Details and Actions
     projects_html += f'<div class="project-modal-right">'
     projects_html += f'<div class="project-modal-title">'
-    projects_html += f'<img src="{proj["icon"]}" style="width:30px; height:30px; vertical-align:middle;" /> '
+    if proj.get("mark") == "rupee":
+        projects_html += '<div class="parcha-mark parcha-mark-modal" aria-hidden="true">₹</div>'
+    else:
+        projects_html += f'<img src="{proj["icon"]}" style="width:30px; height:30px; vertical-align:middle;" /> '
     projects_html += f'{proj["title"]}'
     projects_html += f'</div>'
     projects_html += f'<div class="project-modal-desc">'
