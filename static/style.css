@@ -1833,6 +1833,31 @@ div[data-testid="stVerticalBlock"]>div:last-child {
     height: 25px;
 }
 
+.parcha-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #3c9bff 0%, #0b6bff 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    box-shadow: 0 2px 8px rgba(11, 107, 255, 0.45);
+    flex-shrink: 0;
+}
+
+.parcha-mark-modal {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+    display: inline-flex;
+    vertical-align: middle;
+}
+
 .project-title-text {
     font-weight: 700;
     font-size: 1.25rem;
